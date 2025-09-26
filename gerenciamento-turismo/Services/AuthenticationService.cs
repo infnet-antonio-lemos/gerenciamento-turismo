@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using System.Security.Claims;
+using gerenciamento_turismo.Services;
 
 namespace gerenciamento_turismo.Services
 {
@@ -11,7 +12,18 @@ namespace gerenciamento_turismo.Services
 
         public bool ValidateUser(string username, string password)
         {
-            return username == _username && password == _password;
+            var isValid = username == _username && password == _password;
+            
+            if (isValid)
+            {
+                LoggingService.LogUserLogin(username);
+            }
+            else
+            {
+                LoggingService.Log($"Tentativa de login falhada para usuário: {username}");
+            }
+            
+            return isValid;
         }
 
         public ClaimsPrincipal CreateClaimsPrincipal(string username)
@@ -37,11 +49,14 @@ namespace gerenciamento_turismo.Services
             };
 
             await httpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, properties);
+            LoggingService.Log($"Usuário {username} autenticado com sucesso");
         }
 
         public async Task SignOutAsync(HttpContext httpContext)
         {
+            var username = httpContext.User?.Identity?.Name ?? "Desconhecido";
             await httpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            LoggingService.LogUserLogout(username);
         }
     }
 }

@@ -25,6 +25,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 builder.Services.AddAuthorization();
 
 builder.Services.AddScoped<AuthenticationService>();
+builder.Services.AddSingleton<LoggingService>();
 
 var app = builder.Build();
 

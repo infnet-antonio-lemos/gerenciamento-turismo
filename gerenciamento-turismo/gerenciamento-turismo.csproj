@@ -17,7 +17,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Pages\Logs\" />
     <Folder Include="wwwroot\files\" />
+    <Folder Include="wwwroot\logs\" />
   </ItemGroup>
 
 </Project>
