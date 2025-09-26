@@ -1,0 +1,60 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Sistema de Turismo";
+}
+
+<div class="text-center">
+    <h1>Sistema de Turismo</h1>
+    
+    @if (!User.Identity!.IsAuthenticated)
+    {
+        <p>Sistema para gerenciamento de turismo</p>
+        <a class="btn btn-primary" asp-page="/Account/Login">Fazer Login</a>
+        
+        <div class="mt-3">
+            <small class="text-muted">
+                Usuário: <strong>admin</strong> | Senha: <strong>123456</strong>
+            </small>
+        </div>
+    }
+    else
+    {
+        <p>Bem-vindo, <strong>@User.Identity.Name</strong>!</p>
+        
+        <div class="row mt-4">
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Clientes</h5>
+                        <p>Gerenciar clientes</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Destinos</h5>
+                        <p>Gerenciar destinos</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Pacotes</h5>
+                        <p>Gerenciar pacotes</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Reservas</h5>
+                        <p>Gerenciar reservas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

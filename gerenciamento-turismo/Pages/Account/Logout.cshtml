@@ -1,0 +1,15 @@
+@page
+@model gerenciamento_turismo.Pages.Account.LogoutModel
+@{
+    ViewData["Title"] = "Logout";
+}
+
+<div class="text-center">
+    <h2>Sair do Sistema</h2>
+    <p>Tem certeza que deseja sair?</p>
+    
+    <form method="post" class="d-inline">
+        <button type="submit" class="btn btn-danger">Sair</button>
+    </form>
+    <a class="btn btn-secondary" asp-page="/Index">Cancelar</a>
+</div>
