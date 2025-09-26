@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using gerenciamento_turismo.Data;
+using gerenciamento_turismo.Models;
 
 namespace gerenciamento_turismo.Pages
 {
@@ -14,7 +16,6 @@ namespace gerenciamento_turismo.Pages
 
         public void OnGet()
         {
-
         }
     }
 }

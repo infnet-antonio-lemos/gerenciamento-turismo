@@ -28,6 +28,10 @@
                     <div class="card-body">
                         <h5>Clientes</h5>
                         <p>Gerenciar clientes</p>
+                        <div class="btn-group-vertical d-grid gap-1">
+                            <a asp-page="/Clientes/Index" class="btn btn-sm btn-outline-primary">Ver Todos</a>
+                            <a asp-page="/Clientes/Create" class="btn btn-sm btn-primary">Cadastrar Novo</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -35,7 +39,11 @@
                 <div class="card">
                     <div class="card-body">
                         <h5>Destinos</h5>
-                        <p>Gerenciar destinos</p>
+                        <p>Gerenciar destinos turísticos</p>
+                        <div class="btn-group-vertical d-grid gap-1">
+                            <a asp-page="/Destinos/Index" class="btn btn-sm btn-outline-primary">Ver Todos</a>
+                            <a asp-page="/Destinos/Create" class="btn btn-sm btn-primary">Cadastrar Novo</a>
+                        </div>
                     </div>
                 </div>
             </div>
