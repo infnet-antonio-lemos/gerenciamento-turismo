@@ -28,9 +28,9 @@
                     <div class="card-body">
                         <h5>Clientes</h5>
                         <p>Gerenciar clientes</p>
-                        <div class="btn-group-vertical d-grid gap-1">
-                            <a asp-page="/Clientes/Index" class="btn btn-sm btn-outline-primary">Ver Todos</a>
-                            <a asp-page="/Clientes/Create" class="btn btn-sm btn-primary">Cadastrar Novo</a>
+                        <div class="d-grid gap-1">
+                            <a asp-page="/Clientes/Index" class="btn btn-outline-primary">Ver Todos</a>
+                            <a asp-page="/Clientes/Create" class="btn btn-primary">Cadastrar Novo</a>
                         </div>
                     </div>
                 </div>
@@ -40,9 +40,9 @@
                     <div class="card-body">
                         <h5>Destinos</h5>
                         <p>Gerenciar destinos turísticos</p>
-                        <div class="btn-group-vertical d-grid gap-1">
-                            <a asp-page="/Destinos/Index" class="btn btn-sm btn-outline-primary">Ver Todos</a>
-                            <a asp-page="/Destinos/Create" class="btn btn-sm btn-primary">Cadastrar Novo</a>
+                        <div class="d-grid gap-1">
+                            <a asp-page="/Destinos/Index" class="btn btn-outline-primary">Ver Todos</a>
+                            <a asp-page="/Destinos/Create" class="btn btn-primary">Cadastrar Novo</a>
                         </div>
                     </div>
                 </div>
@@ -52,7 +52,7 @@
                     <div class="card-body">
                         <h5>Pacotes</h5>
                         <p>Gerenciar pacotes</p>
-                        <a asp-page="/Pacotes/CreatePacoteTuristico" class="btn btn-sm btn-primary">Cadastrar</a>
+                        <a asp-page="/Pacotes/CreatePacoteTuristico" class="btn btn-primary">Cadastrar</a>
                     </div>
                 </div>
             </div>
@@ -61,14 +61,14 @@
                     <div class="card-body">
                         <h5>Reservas</h5>
                         <p>Gerenciar reservas</p>
-                        <a asp-page="/Reservas/CreateReserva" class="btn btn-sm btn-primary">Cadastrar</a>
+                        <a asp-page="/Reservas/CreateReserva" class="btn btn-primary">Cadastrar</a>
                     </div>
                 </div>
             </div>
         </div>
         
         <div class="row mt-3">
-            <div class="col-md-6">
+            <div class="col-md-4">
                 <div class="card">
                     <div class="card-body text-center">
                         <h5>Calculadora de Desconto</h5>
@@ -77,12 +77,21 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-6">
-                <div class="card border-success">
+            <div class="col-md-4">
+                <div class="card">
                     <div class="card-body text-center">
-                        <h5 class="text-success">Viagem Completa</h5>
+                        <h5>Viagem Completa</h5>
                         <p>Cadastro completo com objeto complexo e validações</p>
-                        <a asp-page="/Viagens/CreateViagemCompleta" class="btn btn-success">Cadastrar Viagem</a>
+                        <a asp-page="/Viagens/CreateViagemCompleta" class="btn btn-primary">Cadastrar Viagem</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5>Sistema de Notas</h5>
+                        <p>Criar e gerenciar anotações em arquivos</p>
+                        <a asp-page="/Notes/ViewNotes" class="btn btn-primary">Gerenciar Notas</a>
                     </div>
                 </div>
             </div>
