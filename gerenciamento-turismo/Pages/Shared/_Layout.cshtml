@@ -18,6 +18,12 @@
                 <li class="nav-item">
                     <a class="nav-link" asp-page="/Privacy">Privacy</a>
                 </li>
+                @if (User.Identity!.IsAuthenticated)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-page="/Pacotes/Desconto">Calculadora de Desconto</a>
+                    </li>
+                }
             </ul>
             
             <ul class="navbar-nav ms-auto">
