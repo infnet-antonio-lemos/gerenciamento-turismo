@@ -6,7 +6,6 @@ namespace gerenciamento_turismo.Services
 {
     public class AuthenticationService
     {
-        // Login e senha únicos
         private readonly string _username = "admin";
         private readonly string _password = "123456";
 
