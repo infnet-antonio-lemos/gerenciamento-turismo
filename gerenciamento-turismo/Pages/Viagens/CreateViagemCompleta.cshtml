@@ -1,0 +1,179 @@
+@page
+@model gerenciamento_turismo.Pages.Viagens.CreateViagemCompletaModel
+@{
+    ViewData["Title"] = "Cadastrar Viagem Completa";
+}
+
+<h2>@ViewData["Title"]</h2>
+<p class="text-muted">Cadastre todos os dados da viagem em um único formulário</p>
+
+@if (Model.CadastroRealizado)
+{
+    <div class="alert alert-success">
+        <h5>@Model.MensagemSucesso</h5>
+        <hr>
+        <div class="row">
+            <div class="col-md-6">
+                <h6>Dados do Cliente:</h6>
+                <p><strong>Nome:</strong> @Model.ViagemCompleta.NomeCliente</p>
+                <p><strong>Email:</strong> @Model.ViagemCompleta.EmailCliente</p>
+                <p><strong>Telefone:</strong> @Model.ViagemCompleta.Telefone</p>
+            </div>
+            <div class="col-md-6">
+                <h6>Dados da Viagem:</h6>
+                <p><strong>Destino:</strong> @Model.ViagemCompleta.CidadeDestino, @Model.ViagemCompleta.PaisDestino</p>
+                <p><strong>Período:</strong> @Model.ViagemCompleta.DataInicio.ToString("dd/MM/yyyy") até @Model.ViagemCompleta.DataFim.ToString("dd/MM/yyyy")</p>
+                <p><strong>Pessoas:</strong> @Model.ViagemCompleta.NumeroPessoas</p>
+                <p><strong>Valor Total:</strong> R$ @Model.ViagemCompleta.Preco.ToString("F2")</p>
+            </div>
+        </div>
+    </div>
+}
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <!-- Dados do Cliente -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">Dados do Cliente</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="ViagemCompleta.NomeCliente" class="form-label"></label>
+                        <input asp-for="ViagemCompleta.NomeCliente" class="form-control" />
+                        <span asp-validation-for="ViagemCompleta.NomeCliente" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="ViagemCompleta.EmailCliente" class="form-label"></label>
+                        <input asp-for="ViagemCompleta.EmailCliente" class="form-control" type="email" />
+                        <span asp-validation-for="ViagemCompleta.EmailCliente" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="ViagemCompleta.Telefone" class="form-label"></label>
+                        <input asp-for="ViagemCompleta.Telefone" class="form-control" />
+                        <span asp-validation-for="ViagemCompleta.Telefone" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dados do Pacote -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">Dados do Pacote Turístico</h5>
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label asp-for="ViagemCompleta.TituloPacote" class="form-label"></label>
+                <input asp-for="ViagemCompleta.TituloPacote" class="form-control" />
+                <span asp-validation-for="ViagemCompleta.TituloPacote" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ViagemCompleta.DescricaoPacote" class="form-label"></label>
+                <textarea asp-for="ViagemCompleta.DescricaoPacote" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="ViagemCompleta.DescricaoPacote" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="ViagemCompleta.Preco" class="form-label"></label>
+                        <input asp-for="ViagemCompleta.Preco" class="form-control" type="number" step="0.01" min="1" />
+                        <span asp-validation-for="ViagemCompleta.Preco" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="ViagemCompleta.NumeroPessoas" class="form-label"></label>
+                        <input asp-for="ViagemCompleta.NumeroPessoas" class="form-control" type="number" min="1" max="50" />
+                        <span asp-validation-for="ViagemCompleta.NumeroPessoas" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dados do Destino -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">Dados do Destino</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="ViagemCompleta.CidadeDestino" class="form-label"></label>
+                        <input asp-for="ViagemCompleta.CidadeDestino" class="form-control" />
+                        <span asp-validation-for="ViagemCompleta.CidadeDestino" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="ViagemCompleta.PaisDestino" class="form-label"></label>
+                        <input asp-for="ViagemCompleta.PaisDestino" class="form-control" />
+                        <span asp-validation-for="ViagemCompleta.PaisDestino" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dados da Reserva -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">Dados da Reserva</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="ViagemCompleta.DataInicio" class="form-label"></label>
+                        <input asp-for="ViagemCompleta.DataInicio" class="form-control" type="date" />
+                        <span asp-validation-for="ViagemCompleta.DataInicio" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="ViagemCompleta.DataFim" class="form-label"></label>
+                        <input asp-for="ViagemCompleta.DataFim" class="form-control" type="date" />
+                        <span asp-validation-for="ViagemCompleta.DataFim" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ViagemCompleta.Observacoes" class="form-label"></label>
+                <textarea asp-for="ViagemCompleta.Observacoes" class="form-control" rows="2" placeholder="Informações adicionais (opcional)"></textarea>
+                <span asp-validation-for="ViagemCompleta.Observacoes" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Termos e Condições -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="form-check">
+                <input asp-for="ViagemCompleta.AceitoTermos" class="form-check-input" />
+                <label asp-for="ViagemCompleta.AceitoTermos" class="form-check-label">
+                    Aceito os termos e condições da agência de turismo
+                </label>
+                <span asp-validation-for="ViagemCompleta.AceitoTermos" class="text-danger d-block"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success btn-lg">
+            Cadastrar Viagem Completa
+        </button>
+        <a asp-page="/Index" class="btn btn-secondary btn-lg">Voltar</a>
+    </div>
+</form>
