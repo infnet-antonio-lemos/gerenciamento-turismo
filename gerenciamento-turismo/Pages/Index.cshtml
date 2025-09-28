@@ -52,7 +52,10 @@
                     <div class="card-body">
                         <h5>Pacotes</h5>
                         <p>Gerenciar pacotes</p>
-                        <a asp-page="/Pacotes/CreatePacoteTuristico" class="btn btn-primary">Cadastrar</a>
+                        <div class="d-grid gap-1">
+                            <a asp-page="/Pacotes/Index" class="btn btn-outline-primary">Ver Todos</a>
+                            <a asp-page="/Pacotes/Create" class="btn btn-primary">Cadastrar Novo</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -61,7 +64,11 @@
                     <div class="card-body">
                         <h5>Reservas</h5>
                         <p>Gerenciar reservas</p>
-                        <a asp-page="/Reservas/CreateReserva" class="btn btn-primary">Cadastrar</a>
+                        <div class="d-grid gap-1">
+                            <a asp-page="/Reservas/Index" class="btn btn-outline-primary">Ver Todas</a>
+                            <a asp-page="/Reservas/Create" class="btn btn-primary">Cadastrar Nova</a>
+                            <a asp-page="/Reservas/TestCapacityEvent" class="btn btn-primary">Teste de Capacidade</a>
+                        </div>
                     </div>
                 </div>
             </div>

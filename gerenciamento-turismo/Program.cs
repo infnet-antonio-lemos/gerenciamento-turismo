@@ -26,6 +26,7 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddScoped<AuthenticationService>();
 builder.Services.AddSingleton<LoggingService>();
+builder.Services.AddScoped<ReservaService>();
 
 var app = builder.Build();
 
@@ -40,7 +41,6 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-// Middlewares de autenticação e autorização
 app.UseAuthentication();
 app.UseAuthorization();
 
