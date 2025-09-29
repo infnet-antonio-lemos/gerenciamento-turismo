@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace gerenciamento_turismo.Models
 {
-    public class Cliente
+    public class Cliente : ISoftDelete
     {
         public int Id { get; set; }
         
@@ -16,5 +16,7 @@ namespace gerenciamento_turismo.Models
         public string Email { get; set; } = string.Empty;
         
         public List<Reserva> Reservas { get; set; } = new List<Reserva>();
+
+        public DateTime? DeletedAt { get; set; }
     }
 }

@@ -19,6 +19,12 @@ namespace gerenciamento_turismo.Data
         {
             base.OnModelCreating(modelBuilder);
 
+            // Configurar soft delete global query filters - filtra apenas se DeletedAt é null
+            modelBuilder.Entity<Cliente>().HasQueryFilter(e => e.DeletedAt == null);
+            modelBuilder.Entity<Destino>().HasQueryFilter(e => e.DeletedAt == null);
+            modelBuilder.Entity<PacoteTuristico>().HasQueryFilter(e => e.DeletedAt == null);
+            modelBuilder.Entity<Reserva>().HasQueryFilter(e => e.DeletedAt == null);
+
             modelBuilder.Entity<Cliente>(entity =>
             {
                 entity.HasKey(e => e.Id);
@@ -83,10 +89,33 @@ namespace gerenciamento_turismo.Data
                     .IsRequired();
                 entity.Property(e => e.PacoteTuristicoId)
                     .IsRequired();
-
             });
 
             SeedData(modelBuilder);
+        }
+
+        public override int SaveChanges()
+        {
+            foreach (var entry in ChangeTracker.Entries().Where(e => e.Entity is ISoftDelete && e.State == EntityState.Deleted))
+            {
+                entry.State = EntityState.Modified;
+                var entity = (ISoftDelete)entry.Entity;
+                entity.DeletedAt = DateTime.Now;
+            }
+
+            return base.SaveChanges();
+        }
+
+        public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            foreach (var entry in ChangeTracker.Entries().Where(e => e.Entity is ISoftDelete && e.State == EntityState.Deleted))
+            {
+                entry.State = EntityState.Modified;
+                var entity = (ISoftDelete)entry.Entity;
+                entity.DeletedAt = DateTime.Now;
+            }
+
+            return await base.SaveChangesAsync(cancellationToken);
         }
 
         private void SeedData(ModelBuilder modelBuilder)

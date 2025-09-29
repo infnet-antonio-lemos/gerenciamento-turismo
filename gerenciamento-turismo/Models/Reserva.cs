@@ -10,7 +10,7 @@ namespace gerenciamento_turismo.Models
         public string TipoAlerta { get; set; } = string.Empty; // "QUASE_LOTADO" ou "LOTADO"
     }
 
-    public class Reserva
+    public class Reserva : ISoftDelete
     {
         public static event CapacityReachedEventHandler? CapacityReached;
 
@@ -20,6 +20,8 @@ namespace gerenciamento_turismo.Models
         public int PacoteTuristicoId { get; set; }
         public PacoteTuristico? PacoteTuristico { get; set; }
         public DateTime DataReserva { get; set; }
+
+        public DateTime? DeletedAt { get; set; }
 
         public static void OnCapacityReached(PacoteTuristico pacote, int reservasAtuais, string tipoAlerta)
         {
