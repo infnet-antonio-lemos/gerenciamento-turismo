@@ -18,7 +18,6 @@ namespace gerenciamento_turismo.Pages.Reservas
             _reservaService = reservaService;
             _context = context;
             
-            // Registrar delegate para capturar alertas na UI
             Reserva.CapacityReached += CaptureAlert;
         }
 
@@ -30,47 +29,30 @@ namespace gerenciamento_turismo.Pages.Reservas
 
         public List<Cliente> Clientes { get; set; } = new List<Cliente>();
         public List<PacoteTuristico> PacotesTuristicos { get; set; } = new List<PacoteTuristico>();
-        public List<PacoteTuristico> PacotesLotados { get; set; } = new List<PacoteTuristico>();
-        public List<PacoteTuristico> PacotesQuaseLotados { get; set; } = new List<PacoteTuristico>();
         public string Message { get; set; } = string.Empty;
         public List<string> Alertas => _alertas.ToList();
 
-        // Delegate estático para capturar alertas na UI
         private static void CaptureAlert(object? sender, CapacityEventArgs e)
         {
             var timestamp = DateTime.Now.ToString("HH:mm:ss");
-            var emoji = e.TipoAlerta switch
-            {
-                "QUASE_LOTADO" => "??",
-                "LOTADO" => "??",
-                _ => "??"
-            };
-            
             var mensagem = e.TipoAlerta switch
             {
-                "QUASE_LOTADO" => $"[{timestamp}] {emoji} {e.PacoteTuristico.Titulo} está quase lotado ({e.ReservasAtuais}/{e.CapacidadeMaxima})",
-                "LOTADO" => $"[{timestamp}] {emoji} {e.PacoteTuristico.Titulo} atingiu capacidade máxima ({e.ReservasAtuais}/{e.CapacidadeMaxima})",
-                _ => $"[{timestamp}] {emoji} {e.PacoteTuristico.Titulo}: {e.ReservasAtuais}/{e.CapacidadeMaxima}"
+                "QUASE_LOTADO" => $"[{timestamp}] ALERTA: {e.PacoteTuristico.Titulo} está quase lotado ({e.ReservasAtuais}/{e.CapacidadeMaxima})",
+                "LOTADO" => $"[{timestamp}] CRITICO: {e.PacoteTuristico.Titulo} atingiu capacidade máxima ({e.ReservasAtuais}/{e.CapacidadeMaxima})",
+                _ => $"[{timestamp}] INFO: {e.PacoteTuristico.Titulo}: {e.ReservasAtuais}/{e.CapacidadeMaxima}"
             };
             
-            _alertas.Insert(0, mensagem); // Inserir no início da lista (mais recente primeiro)
+            _alertas.Insert(0, mensagem);
             
-            // Manter apenas os últimos 10 alertas
-            if (_alertas.Count > 10)
+            if (_alertas.Count > 5)
             {
-                _alertas.RemoveRange(10, _alertas.Count - 10);
+                _alertas.RemoveRange(5, _alertas.Count - 5);
             }
-
-            // Log adicional no console para demonstração
-            Console.WriteLine($"?? EVENTO DISPARADO: {mensagem}");
         }
 
         public async Task OnGetAsync()
         {
             await LoadDataAsync();
-            
-            // Verificar capacidade de todos os pacotes ao carregar a página
-            Console.WriteLine("?? Verificando capacidade de todos os pacotes...");
             await _reservaService.CheckAllPackagesCapacityAsync();
         }
 
@@ -78,37 +60,26 @@ namespace gerenciamento_turismo.Pages.Reservas
         {
             if (SelectedClienteId == 0 || SelectedPacoteId == 0)
             {
-                Message = "? Selecione um cliente e um pacote turístico.";
+                Message = "Selecione um cliente e um pacote turístico.";
                 await LoadDataAsync();
                 return Page();
             }
 
             try
             {
-                var cliente = await _context.Clientes.FindAsync(SelectedClienteId);
-                var pacote = await _context.PacotesTuristicos
-                    .Include(p => p.Reservas)
-                    .FirstOrDefaultAsync(p => p.Id == SelectedPacoteId);
-
-                Console.WriteLine($"?? Tentando criar reserva para {cliente?.Nome} no pacote {pacote?.Titulo}");
-                Console.WriteLine($"?? Capacidade atual: {pacote?.Reservas.Count}/{pacote?.CapacidadeMaxima}");
-
                 await _reservaService.CreateReservaAsync(SelectedClienteId, SelectedPacoteId);
-                Message = "? Reserva criada com sucesso! Evento de capacidade verificado automaticamente.";
+                Message = "Reserva criada com sucesso!";
                 
-                // Reset selections
                 SelectedClienteId = 0;
                 SelectedPacoteId = 0;
             }
             catch (InvalidOperationException ex)
             {
-                Message = $"?? Erro: {ex.Message}";
-                Console.WriteLine($"? Erro ao criar reserva: {ex.Message}");
+                Message = $"Erro: {ex.Message}";
             }
             catch (Exception ex)
             {
-                Message = $"?? Erro inesperado: {ex.Message}";
-                Console.WriteLine($"?? Erro inesperado: {ex.Message}");
+                Message = $"Erro inesperado: {ex.Message}";
             }
 
             await LoadDataAsync();
@@ -119,11 +90,6 @@ namespace gerenciamento_turismo.Pages.Reservas
         {
             Clientes = await _context.Clientes.OrderBy(c => c.Nome).ToListAsync();
             PacotesTuristicos = await _reservaService.GetPacotesWithCapacityInfoAsync();
-            PacotesLotados = await _reservaService.GetPacotesComCapacidadeAtingidaAsync();
-            PacotesQuaseLotados = await _reservaService.GetPacotesQuaseLotadosAsync();
-            
-            Console.WriteLine($"?? Carregados: {Clientes.Count} clientes, {PacotesTuristicos.Count} pacotes");
-            Console.WriteLine($"?? Pacotes lotados: {PacotesLotados.Count}, Quase lotados: {PacotesQuaseLotados.Count}");
         }
     }
 }

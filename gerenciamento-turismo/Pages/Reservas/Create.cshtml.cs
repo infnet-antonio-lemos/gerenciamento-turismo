@@ -32,7 +32,6 @@ namespace gerenciamento_turismo.Pages.Reservas
 
         public async Task<IActionResult> OnPostAsync()
         {
-            // Validar se os IDs não são zero
             if (Reserva.ClienteId == 0)
             {
                 ModelState.AddModelError("Reserva.ClienteId", "Selecione um cliente.");
@@ -43,11 +42,9 @@ namespace gerenciamento_turismo.Pages.Reservas
                 ModelState.AddModelError("Reserva.PacoteTuristicoId", "Selecione um pacote turístico.");
             }
 
-            // Limpar os objetos de navegação para evitar problemas com EF
             Reserva.Cliente = null!;
             Reserva.PacoteTuristico = null!;
 
-            // Definir data automaticamente se não preenchida
             if (Reserva.DataReserva == DateTime.MinValue)
             {
                 Reserva.DataReserva = DateTime.Now;

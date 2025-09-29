@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using gerenciamento_turismo.Data;
 using gerenciamento_turismo.Models;
+using gerenciamento_turismo.Services;
 
 namespace gerenciamento_turismo.Pages.Clientes
 {
@@ -37,6 +38,8 @@ namespace gerenciamento_turismo.Pages.Clientes
 
             _context.Clientes.Add(Cliente);
             await _context.SaveChangesAsync();
+
+            LoggingService.LogClienteCreated(Cliente.Id, Cliente.Nome);
 
             return RedirectToPage("./Index");
         }

@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using gerenciamento_turismo.Data;
 using gerenciamento_turismo.Models;
+using gerenciamento_turismo.Services;
 
 namespace gerenciamento_turismo.Pages.Reservas
 {
@@ -41,12 +42,15 @@ namespace gerenciamento_turismo.Pages.Reservas
             return Page();
         }
 
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
+            Reserva.Cliente = null!;
+            Reserva.PacoteTuristico = null!;
+
             if (!ModelState.IsValid)
             {
+                ViewData["ClienteId"] = new SelectList(_context.Clientes, "Id", "Email");
+                ViewData["PacoteTuristicoId"] = new SelectList(_context.PacotesTuristicos, "Id", "Titulo");
                 return Page();
             }
 
@@ -55,6 +59,9 @@ namespace gerenciamento_turismo.Pages.Reservas
             try
             {
                 await _context.SaveChangesAsync();
+                
+                var cliente = await _context.Clientes.FindAsync(Reserva.ClienteId);
+                LoggingService.LogSystemOperation("RESERVA_EDITADA", $"ID: {Reserva.Id}, Cliente: {cliente?.Nome ?? "Desconhecido"}");
             }
             catch (DbUpdateConcurrencyException)
             {

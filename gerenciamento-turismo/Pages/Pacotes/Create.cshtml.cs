@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using gerenciamento_turismo.Data;
 using gerenciamento_turismo.Models;
+using gerenciamento_turismo.Services;
 
 namespace gerenciamento_turismo.Pages.Pacotes
 {
@@ -27,7 +28,6 @@ namespace gerenciamento_turismo.Pages.Pacotes
         [BindProperty]
         public PacoteTuristico PacoteTuristico { get; set; } = default!;
 
-        // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
@@ -37,6 +37,8 @@ namespace gerenciamento_turismo.Pages.Pacotes
 
             _context.PacotesTuristicos.Add(PacoteTuristico);
             await _context.SaveChangesAsync();
+
+            LoggingService.LogPacoteCreated(PacoteTuristico.Id, PacoteTuristico.Titulo);
 
             return RedirectToPage("./Index");
         }

@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using gerenciamento_turismo.Data;
 using gerenciamento_turismo.Models;
+using gerenciamento_turismo.Services;
 
 namespace gerenciamento_turismo.Pages.Destinos
 {
@@ -37,6 +38,8 @@ namespace gerenciamento_turismo.Pages.Destinos
 
             _context.Destinos.Add(Destino);
             await _context.SaveChangesAsync();
+
+            LoggingService.LogDestinoCreated(Destino.Id, Destino.Cidade, Destino.Pais);
 
             return RedirectToPage("./Index");
         }

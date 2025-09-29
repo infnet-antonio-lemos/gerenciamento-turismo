@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using gerenciamento_turismo.Data;
 using gerenciamento_turismo.Models;
+using gerenciamento_turismo.Services;
 
 namespace gerenciamento_turismo.Pages.Clientes
 {
@@ -55,6 +56,8 @@ namespace gerenciamento_turismo.Pages.Clientes
                 Cliente = cliente;
                 _context.Clientes.Remove(Cliente);
                 await _context.SaveChangesAsync();
+                
+                LoggingService.LogSystemOperation("CLIENTE_EXCLUIDO", $"ID: {Cliente.Id}, Nome: {Cliente.Nome}");
             }
 
             return RedirectToPage("./Index");

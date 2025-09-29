@@ -1,176 +1,86 @@
 @page
 @model gerenciamento_turismo.Pages.Reservas.TestCapacityEventModel
 @{
-    ViewData["Title"] = "Teste de Capacidade com Eventos";
+    ViewData["Title"] = "Teste de Capacidade";
 }
 
-<h1>?? Teste de Capacidade com Eventos</h1>
-<p class="text-muted">Sistema de alertas automáticos baseado em eventos quando a capacidade dos pacotes é atingida.</p>
+<h1>Teste de Capacidade</h1>
 
 @if (!string.IsNullOrEmpty(Model.Message))
 {
-    <div class="alert alert-info alert-dismissible fade show" role="alert">
-        <strong>Status:</strong> @Model.Message
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    <div class="alert alert-info">
+        @Model.Message
     </div>
 }
 
 @if (Model.Alertas.Any())
 {
     <div class="alert alert-success">
-        <h6><i class="fas fa-bell"></i> Alertas de Capacidade (Últimos eventos):</h6>
-        <div style="max-height: 200px; overflow-y: auto; font-family: monospace; font-size: 0.9em; background-color: #f8f9fa; padding: 10px; border-radius: 5px;">
+        <h6>Alertas de Capacidade:</h6>
+        <div style="background-color: #f8f9fa; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 0.9em;">
             @foreach (var alerta in Model.Alertas)
             {
-                <div class="mb-1">@alerta</div>
+                <div>@alerta</div>
             }
         </div>
-        <small class="text-muted">* Alertas são disparados automaticamente via eventos quando a capacidade atinge 80% ou mais.</small>
     </div>
 }
 
-@if (Model.PacotesLotados.Any())
-{
-    <div class="alert alert-danger">
-        <h6><i class="fas fa-exclamation-triangle"></i> Pacotes com Capacidade Atingida:</h6>
-        @foreach (var pacote in Model.PacotesLotados)
-        {
-            <div><strong>• @pacote.Titulo</strong> (@pacote.Reservas.Count/@pacote.CapacidadeMaxima) - <span class="badge bg-danger">LOTADO</span></div>
-        }
-    </div>
-}
-
-@if (Model.PacotesQuaseLotados.Any())
-{
-    <div class="alert alert-warning">
-        <h6><i class="fas fa-exclamation-circle"></i> Pacotes Quase Lotados (80% ou mais):</h6>
-        @foreach (var pacote in Model.PacotesQuaseLotados)
-        {
-            var percentual = Math.Round((double)pacote.Reservas.Count / pacote.CapacidadeMaxima * 100, 1);
-            <div><strong>• @pacote.Titulo</strong> (@pacote.Reservas.Count/@pacote.CapacidadeMaxima - @percentual%) - <span class="badge bg-warning">QUASE LOTADO</span></div>
-        }
-    </div>
-}
-
-<div class="row">
-    <div class="col-md-6">
-        <div class="card">
-            <div class="card-header bg-primary text-white">
-                <h4 class="mb-0"><i class="fas fa-plus-circle"></i> Criar Nova Reserva</h4>
-            </div>
-            <div class="card-body">
-                <form method="post" asp-page-handler="CreateReserva">
-                    <div class="form-group mb-3">
-                        <label class="form-label"><i class="fas fa-user"></i> Cliente:</label>
-                        <select asp-for="SelectedClienteId" class="form-select" required>
-                            <option value="0">Selecione um cliente</option>
-                            @foreach (var cliente in Model.Clientes)
-                            {
-                                <option value="@cliente.Id">@cliente.Nome</option>
-                            }
-                        </select>
-                    </div>
-                    
-                    <div class="form-group mb-3">
-                        <label class="form-label"><i class="fas fa-map-marked-alt"></i> Pacote Turístico:</label>
-                        <select asp-for="SelectedPacoteId" class="form-select" required>
-                            <option value="0">Selecione um pacote</option>
-                            @foreach (var pacote in Model.PacotesTuristicos)
-                            {
-                                var disponivel = pacote.Reservas.Count < pacote.CapacidadeMaxima;
-                                var percentual = Math.Round((double)pacote.Reservas.Count / pacote.CapacidadeMaxima * 100, 1);
-                                var status = disponivel ? "" : " - LOTADO";
-                                
-                                <option value="@pacote.Id" disabled="@(!disponivel)">
-                                    @pacote.Titulo (@pacote.Reservas.Count/@pacote.CapacidadeMaxima - @percentual%)@status
-                                </option>
-                            }
-                        </select>
-                    </div>
-                    
-                    <button type="submit" class="btn btn-primary w-100">
-                        <i class="fas fa-calendar-plus"></i> Criar Reserva e Disparar Evento
-                    </button>
-                </form>
-            </div>
-        </div>
+<h4>Criar Nova Reserva</h4>
+<form method="post" asp-page-handler="CreateReserva">
+    <div class="form-group mb-3">
+        <label>Cliente:</label>
+        <select asp-for="SelectedClienteId" class="form-control">
+            <option value="0">Selecione um cliente</option>
+            @foreach (var cliente in Model.Clientes)
+            {
+                <option value="@cliente.Id">@cliente.Nome</option>
+            }
+        </select>
     </div>
     
-    <div class="col-md-6">
-        <div class="card">
-            <div class="card-header bg-info text-white">
-                <h4 class="mb-0"><i class="fas fa-chart-bar"></i> Status dos Pacotes</h4>
-            </div>
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-sm table-striped">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>Pacote</th>
-                                <th>Ocupação</th>
-                                <th>%</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var pacote in Model.PacotesTuristicos)
-                            {
-                                var ocupacao = pacote.Reservas.Count;
-                                var capacidade = pacote.CapacidadeMaxima;
-                                var percentual = Math.Round((double)ocupacao / capacidade * 100, 1);
-                                var status = ocupacao >= capacidade ? "LOTADO" : ocupacao >= (capacidade * 0.8) ? "QUASE LOTADO" : "DISPONÍVEL";
-                                var badgeClass = ocupacao >= capacidade ? "bg-danger" : ocupacao >= (capacidade * 0.8) ? "bg-warning" : "bg-success";
-                                var rowClass = ocupacao >= capacidade ? "table-danger" : ocupacao >= (capacidade * 0.8) ? "table-warning" : "";
-                                
-                                <tr class="@rowClass">
-                                    <td><strong>@pacote.Titulo</strong></td>
-                                    <td>@ocupacao/@capacidade</td>
-                                    <td>@percentual%</td>
-                                    <td><span class="badge @badgeClass">@status</span></td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
+    <div class="form-group mb-3">
+        <label>Pacote Turístico:</label>
+        <select asp-for="SelectedPacoteId" class="form-control">
+            <option value="0">Selecione um pacote</option>
+            @foreach (var pacote in Model.PacotesTuristicos)
+            {
+                var disponivel = pacote.Reservas.Count < pacote.CapacidadeMaxima;
+                <option value="@pacote.Id" disabled="@(!disponivel)">
+                    @pacote.Titulo (@pacote.Reservas.Count/@pacote.CapacidadeMaxima) @(disponivel ? "" : " - LOTADO")
+                </option>
+            }
+        </select>
     </div>
-</div>
+    
+    <button type="submit" class="btn btn-primary">Criar Reserva</button>
+</form>
+
+<h4 class="mt-4">Status dos Pacotes</h4>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Pacote</th>
+            <th>Ocupação</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var pacote in Model.PacotesTuristicos)
+        {
+            var ocupacao = pacote.Reservas.Count;
+            var capacidade = pacote.CapacidadeMaxima;
+            var status = ocupacao >= capacidade ? "LOTADO" : ocupacao >= (capacidade * 0.8) ? "QUASE LOTADO" : "DISPONÍVEL";
+            
+            <tr>
+                <td>@pacote.Titulo</td>
+                <td>@ocupacao/@capacidade</td>
+                <td>@status</td>
+            </tr>
+        }
+    </tbody>
+</table>
 
 <div class="mt-4">
-    <a asp-page="/Index" class="btn btn-secondary">
-        <i class="fas fa-arrow-left"></i> Voltar ao Menu Principal
-    </a>
-    <button type="button" class="btn btn-info" onclick="location.reload();">
-        <i class="fas fa-sync-alt"></i> Atualizar Status
-    </button>
-</div>
-
-<div class="mt-4">
-    <div class="card">
-        <div class="card-header bg-success text-white">
-            <h5 class="mb-0"><i class="fas fa-info-circle"></i> Como Funciona o Sistema de Eventos</h5>
-        </div>
-        <div class="card-body">
-            <div class="row">
-                <div class="col-md-6">
-                    <h6><i class="fas fa-cog"></i> Funcionamento:</h6>
-                    <ul class="list-unstyled">
-                        <li><i class="fas fa-bolt text-warning"></i> <strong>Evento CapacityReached:</strong> Disparado automaticamente quando um pacote atinge 80% ou 100% da capacidade</li>
-                        <li><i class="fas fa-terminal text-info"></i> <strong>Delegate Console:</strong> Registra todos os alertas no console da aplicação</li>
-                        <li><i class="fas fa-desktop text-success"></i> <strong>Delegate UI:</strong> Captura alertas e exibe na interface em tempo real</li>
-                    </ul>
-                </div>
-                <div class="col-md-6">
-                    <h6><i class="fas fa-clock"></i> Quando é Disparado:</h6>
-                    <ul class="list-unstyled">
-                        <li><i class="fas fa-play text-primary"></i> <strong>Ao Carregar Página:</strong> Verifica todos os pacotes e dispara eventos necessários</li>
-                        <li><i class="fas fa-plus text-success"></i> <strong>Ao Criar Reserva:</strong> Verifica capacidade imediatamente após criação</li>
-                        <li><i class="fas fa-exclamation-triangle text-warning"></i> <strong>80% da Capacidade:</strong> Alerta "QUASE_LOTADO"</li>
-                        <li><i class="fas fa-ban text-danger"></i> <strong>100% da Capacidade:</strong> Alerta "LOTADO"</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
+    <a asp-page="/Index" class="btn btn-secondary">Voltar ao Menu Principal</a>
 </div>

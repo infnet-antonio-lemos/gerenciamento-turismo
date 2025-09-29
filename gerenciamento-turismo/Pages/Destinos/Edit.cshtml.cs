@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using gerenciamento_turismo.Data;
 using gerenciamento_turismo.Models;
+using gerenciamento_turismo.Services;
 
 namespace gerenciamento_turismo.Pages.Destinos
 {
@@ -39,8 +40,6 @@ namespace gerenciamento_turismo.Pages.Destinos
             return Page();
         }
 
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
@@ -53,6 +52,8 @@ namespace gerenciamento_turismo.Pages.Destinos
             try
             {
                 await _context.SaveChangesAsync();
+                
+                LoggingService.LogSystemOperation("DESTINO_EDITADO", $"ID: {Destino.Id}, Cidade: {Destino.Cidade}, País: {Destino.Pais}");
             }
             catch (DbUpdateConcurrencyException)
             {
