@@ -15,19 +15,37 @@
             Cliente
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Reserva.Cliente.Email)
+            @Model.Reserva.Cliente?.Nome (@Model.Reserva.Cliente?.Email)
         </dd>
         <dt class="col-sm-2">
             Pacote Turístico
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Reserva.PacoteTuristico.Titulo)
+            @Model.Reserva.PacoteTuristico?.Titulo
+        </dd>
+        <dt class="col-sm-2">
+            Preço do Pacote
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Reserva.PacoteTuristico?.Preco.ToString("C")
+        </dd>
+        <dt class="col-sm-2">
+            Data de Início do Pacote
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Reserva.PacoteTuristico?.DataInicio.ToString("dd/MM/yyyy")
         </dd>
         <dt class="col-sm-2">
             Data da Reserva
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Reserva.DataReserva)
+            @Model.Reserva.DataReserva.ToString("dd/MM/yyyy")
+        </dd>
+        <dt class="col-sm-2">
+            Capacidade do Pacote
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Reserva.PacoteTuristico?.CapacidadeMaxima pessoas
         </dd>
     </dl>
 </div>

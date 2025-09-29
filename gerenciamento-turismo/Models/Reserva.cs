@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace gerenciamento_turismo.Models
 {
     public delegate void CapacityReachedEventHandler(object sender, CapacityEventArgs e);
@@ -15,10 +17,22 @@ namespace gerenciamento_turismo.Models
         public static event CapacityReachedEventHandler? CapacityReached;
 
         public int Id { get; set; }
+
+        [Required(ErrorMessage = "Selecione um cliente")]
+        [Display(Name = "Cliente")]
         public int ClienteId { get; set; }
+
         public Cliente? Cliente { get; set; }
+
+        [Required(ErrorMessage = "Selecione um pacote turístico")]
+        [Display(Name = "Pacote Turístico")]
         public int PacoteTuristicoId { get; set; }
+
         public PacoteTuristico? PacoteTuristico { get; set; }
+
+        [Required(ErrorMessage = "A data da reserva é obrigatória")]
+        [DataType(DataType.Date)]
+        [Display(Name = "Data da Reserva")]
         public DateTime DataReserva { get; set; }
 
         public DateTime? DeletedAt { get; set; }

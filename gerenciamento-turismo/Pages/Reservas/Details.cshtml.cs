@@ -28,15 +28,18 @@ namespace gerenciamento_turismo.Pages.Reservas
                 return NotFound();
             }
 
-            var reserva = await _context.Reservas.FirstOrDefaultAsync(m => m.Id == id);
+            // Incluir as entidades relacionadas Cliente e PacoteTuristico
+            var reserva = await _context.Reservas
+                .Include(r => r.Cliente)
+                .Include(r => r.PacoteTuristico)
+                .FirstOrDefaultAsync(m => m.Id == id);
+                
             if (reserva == null)
             {
                 return NotFound();
             }
-            else
-            {
-                Reserva = reserva;
-            }
+            
+            Reserva = reserva;
             return Page();
         }
     }
