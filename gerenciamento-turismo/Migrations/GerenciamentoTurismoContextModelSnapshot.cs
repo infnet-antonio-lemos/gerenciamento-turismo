@@ -34,7 +34,7 @@ namespace gerenciamento_turismo.Migrations
 
                     b.HasIndex("DestinosId");
 
-                    b.ToTable("PacoteDestino");
+                    b.ToTable("PacoteDestino", (string)null);
                 });
 
             modelBuilder.Entity("gerenciamento_turismo.Models.Cliente", b =>
@@ -60,7 +60,7 @@ namespace gerenciamento_turismo.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Clientes");
+                    b.ToTable("Clientes", (string)null);
 
                     b.HasData(
                         new
@@ -106,7 +106,7 @@ namespace gerenciamento_turismo.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Destinos");
+                    b.ToTable("Destinos", (string)null);
 
                     b.HasData(
                         new
@@ -168,7 +168,7 @@ namespace gerenciamento_turismo.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("PacotesTuristicos");
+                    b.ToTable("PacotesTuristicos", (string)null);
 
                     b.HasData(
                         new
@@ -223,7 +223,7 @@ namespace gerenciamento_turismo.Migrations
 
                     b.HasIndex("PacoteTuristicoId");
 
-                    b.ToTable("Reservas");
+                    b.ToTable("Reservas", (string)null);
                 });
 
             modelBuilder.Entity("PacoteDestino", b =>
