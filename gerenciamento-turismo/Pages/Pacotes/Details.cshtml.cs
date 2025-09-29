@@ -28,15 +28,17 @@ namespace gerenciamento_turismo.Pages.Pacotes
                 return NotFound();
             }
 
-            var pacoteturistico = await _context.PacotesTuristicos.FirstOrDefaultAsync(m => m.Id == id);
+            var pacoteturistico = await _context.PacotesTuristicos
+                .Include(p => p.Destinos)
+                .Include(p => p.Reservas)
+                .FirstOrDefaultAsync(m => m.Id == id);
+                
             if (pacoteturistico == null)
             {
                 return NotFound();
             }
-            else
-            {
-                PacoteTuristico = pacoteturistico;
-            }
+            
+            PacoteTuristico = pacoteturistico;
             return Page();
         }
     }

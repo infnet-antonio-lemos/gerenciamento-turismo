@@ -21,19 +21,48 @@
             Data de Início
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.PacoteTuristico.DataInicio)
+            @Model.PacoteTuristico.DataInicio.ToString("dd/MM/yyyy")
         </dd>
         <dt class="col-sm-2">
             Capacidade Máxima
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.PacoteTuristico.CapacidadeMaxima)
+            @Model.PacoteTuristico.CapacidadeMaxima pessoas
         </dd>
         <dt class="col-sm-2">
             Preço
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.PacoteTuristico.Preco)
+            @Model.PacoteTuristico.Preco.ToString("C")
+        </dd>
+        <dt class="col-sm-2">
+            Destinos
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.PacoteTuristico.Destinos.Any())
+            {
+                <ul>
+                    @foreach (var destino in Model.PacoteTuristico.Destinos)
+                    {
+                        <li>@destino.Cidade, @destino.Pais</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <em>Nenhum destino associado</em>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            Reservas
+        </dt>
+        <dd class="col-sm-10">
+            @Model.PacoteTuristico.Reservas.Count / @Model.PacoteTuristico.CapacidadeMaxima
+            @{
+                var ocupacao = Model.PacoteTuristico.CapacidadeMaxima > 0 ? 
+                    (double)Model.PacoteTuristico.Reservas.Count / Model.PacoteTuristico.CapacidadeMaxima * 100 : 0;
+            }
+            (@ocupacao.ToString("F1")% ocupado)
         </dd>
     </dl>
 </div>
